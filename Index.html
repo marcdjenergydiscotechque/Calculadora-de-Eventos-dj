@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DJ Energy Tools</title>
+<style>
+body { font-family: Arial; background:#0f0f0f; color:#fff; padding:20px; }
+.container { max-width:500px; margin:auto; background:#1c1c1c; padding:20px; border-radius:12px; box-shadow:0 0 20px rgba(0,255,150,0.2);} 
+h1 { text-align:center; color:#00e676; }
+label { display:block; margin-top:12px; }
+input, select, button, textarea { width:100%; padding:10px; margin-top:5px; border:none; border-radius:6px; }
+button { background:#00c853; color:#fff; font-weight:bold; cursor:pointer; margin-top:15px; }
+.result { margin-top:20px; font-size:18px; text-align:center; }
+.whatsapp { background:#25d366; }
+hr { margin:25px 0; border:1px solid #333; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>DJ Energy Discotheque</h1><!-- CALCULADORA --><h2>Calculadora de Evento</h2>
+<label>Horas del evento</label>
+<input type="number" id="horas" value="5"><label>Paquete</label> <select id="paquete">
+
+<option value="1000">Básico</option>
+<option value="1500">Intermedio</option>
+<option value="2000">Premium</option>
+</select><label>Tipo de evento</label> <select id="evento">
+
+<option value="1">Normal</option>
+<option value="1.3">XV / Boda</option>
+<option value="1.6">Evento grande</option>
+</select><label>Extras (puedes elegir varios con Ctrl)</label> <select id="extras" multiple>
+
+<option value="500">Batucada</option>
+<option value="800">Robot LED</option>
+<option value="1200">Video Semblanza</option>
+<option value="1500">Mix Baile Sorpresa</option>
+</select><button onclick="calcular()">Calcular Precio</button>
+
+<div class="result" id="resultado"></div>
+<button class="whatsapp" onclick="enviarWhats()">Enviar por WhatsApp</button><hr><!-- FORMULARIO --><h2>Pedido de Mix / Invitación</h2>
+<label>Nombre</label>
+<input type="text" id="nombre"><label>Tipo de servicio</label> <select id="servicio">
+
+<option>Mix Baile Sorpresa</option>
+<option>Invitación Digital</option>
+<option>Video Semblanza</option>
+</select><label>Canciones</label>
+
+<textarea id="canciones" placeholder="Escribe tus canciones..."></textarea><label>Fecha del evento</label> <input type="date" id="fecha">
+
+<button onclick="enviarFormulario()">Enviar Pedido</button>
+
+</div><script>
+let totalGlobal = 0;
+
+function calcular(){
+let horas = document.getElementById('horas').value;
+let paquete = document.getElementById('paquete').value;
+let evento = document.getElementById('evento').value;
+let extrasSelect = document.getElementById('extras');
+
+let extrasTotal = 0;
+for (let option of extrasSelect.selectedOptions) {
+extrasTotal += parseInt(option.value);
+}
+
+let total = (horas * paquete * evento) + extrasTotal;
+totalGlobal = total;
+
+document.getElementById('resultado').innerHTML = "Precio estimado: $" + total + " MXN";
+}
+
+function enviarWhats(){
+let mensaje = "Hola, quiero información sobre mi evento. Precio estimado: $" + totalGlobal + " MXN";
+let url = "https://wa.me/5215624785973?text=" + encodeURIComponent(mensaje);
+window.open(url, '_blank');
+}
+
+function enviarFormulario(){
+let nombre = document.getElementById('nombre').value;
+let servicio = document.getElementById('servicio').value;
+let canciones = document.getElementById('canciones').value;
+let fecha = document.getElementById('fecha').value;
+
+let mensaje = `Hola, soy ${nombre}\nServicio: ${servicio}\nFecha: ${fecha}\nCanciones: ${canciones}`;
+
+let url = "https://wa.me/5215624785973?text=" + encodeURIComponent(mensaje);
+window.open(url, '_blank');
+}
+</script></body>
+</html>
